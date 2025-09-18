@@ -1,0 +1,35 @@
+.quarter-circle {
+  width: 164px;
+  height: 220px;
+  background-color: #3498db;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  font-weight: bold;
+}
+
+#bottom-left {
+  bottom: 0;
+  left: 0;
+  border-top-right-radius: 180px;
+}
+
+#bottom-right {
+  bottom: 0;
+  right: 0;
+  border-top-left-radius: 180px;
+}
+
+.name-in-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px double rgba(0, 0, 0, 0.8);
+  border-radius: 20px;
+  height: 54px;
+  width: 96%;
+}

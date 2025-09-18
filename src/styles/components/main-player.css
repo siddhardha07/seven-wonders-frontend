@@ -1,0 +1,65 @@
+.cards-in-ring {
+  position: absolute;
+}
+
+.main-player-buildings {
+  position: absolute;
+}
+
+#main-player-points,
+#main-player-name {
+  z-index: 1;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+#main-player-points {
+  right: 28%;
+  bottom: 26%;
+}
+
+#main-player-name {
+  right: 45%;
+  top: 0%;
+  border: 1px double rgba(0, 0, 0, 0.8);
+  height: 34px;
+  border-radius: 0px 0px 16px 16px;
+  background-color: rgb(225, 195, 20);
+}
+
+.main-player {
+  width: 100vw;
+  height: 80vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 42vw;
+}
+
+#main-player-wonder {
+  width: 94%;
+  height: auto;
+  display: block;
+  margin-bottom: 12%;
+  box-shadow: 2px 4px 8px black;
+}
+
+#main-player-points,
+#main-player-name {
+  position: absolute;
+  width: 18%;
+}
+
+#main-player-points {
+  bottom: 38%;
+  right: 2%;
+}

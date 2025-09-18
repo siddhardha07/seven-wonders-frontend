@@ -1,47 +1,97 @@
-import { useState } from "react";
-import type { CardActions } from "../interfaces/Actions";
-import convert from "../utils/convert";
-
-const getRandomInRange = (min: number, max: number): number => {
-  return Math.random() * (max - min) + min;
-};
+import { useState, useRef } from "react";
+import type { CardActions, GlobalMousePosition } from "../interfaces/Actions";
+import Card3D from "./Card3D";
+import "../styles/components/cards.css";
 
 const generateStyles = (noOfCards: number, index: number) => {
   const middleIndex = Math.floor(noOfCards / 2);
   const className = index === middleIndex ? "card center-card" : "card";
-  const width = 250 - Math.abs(middleIndex - index) * 20;
-  const transform = `rotate(${getRandomInRange(6, 20)}deg) translateX(50px)`;
+  const width = 136 - Math.abs(middleIndex - index) * 10;
 
   return {
     className,
     width,
-    transform,
   };
 };
 
 export default function Cards({ cards }: { cards: CardActions[] | null }) {
-  const [hoverdIndex, setHoveredIndex] = useState<null | number>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [globalMousePosition, setGlobalMousePosition] =
+    useState<GlobalMousePosition | null>(null);
+  const [selectedCard, setSelectedCard] = useState<CardActions | null>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const handleContainerMouseMove = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+    setGlobalMousePosition({
+      x: Math.max(-1, Math.min(1, x)),
+      y: Math.max(-1, Math.min(1, y)),
+    });
+  };
+
+  const handleContainerMouseLeave = () => {
+    setGlobalMousePosition(null);
+    setHoveredIndex(null);
+    handleMenuClose();
+  };
+
+  const handleCardMouseEnter = (index: number) => {
+    setHoveredIndex(index);
+    if (isMenuOpen && selectedCard) {
+      handleMenuClose();
+    }
+  };
+
+  const handleCardClick = (card: CardActions) => {
+    setSelectedCard(card);
+    setIsMenuOpen(true);
+  };
+
+  const handleMenuClose = () => {
+    setIsMenuOpen(false);
+    setSelectedCard(null);
+  };
+
+  if (!cards) {
+    return <div>No cards available</div>;
+  }
+
   return (
-    <div className="cards">
-      {cards ? (
-        cards.map((card, index) => {
-          const { className, width } = generateStyles(cards.length, index);
-          const zIndex = hoverdIndex === index ? 20 : width / 10 - 10;
-          return (
-            <img
-              key={index}
-              style={{ width, zIndex }}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              className={className}
-              src={`/api/img/deck/${convert(card.name)}.png`}
-              alt={card.name}
-            />
-          );
-        })
-      ) : (
-        <div>No cards available</div>
-      )}
+    <div
+      ref={containerRef}
+      className="cards"
+      onMouseMove={handleContainerMouseMove}
+      onMouseLeave={handleContainerMouseLeave}
+    >
+      {cards.map((card, index) => {
+        const { className, width } = generateStyles(cards.length, index);
+        const zIndex = width / 2;
+
+        return (
+          <Card3D
+            key={index}
+            card={card}
+            style={{
+              width,
+              zIndex,
+              transform: "scale(1.1)",
+            }}
+            className={className}
+            index={index}
+            hoveredIndex={hoveredIndex}
+            globalMousePosition={globalMousePosition}
+            onMouseEnter={handleCardMouseEnter}
+            onMouseLeave={() => setHoveredIndex(null)}
+            onCardClick={handleCardClick}
+          />
+        );
+      })}
     </div>
   );
 }
