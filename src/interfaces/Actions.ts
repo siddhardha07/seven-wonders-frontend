@@ -49,6 +49,14 @@ interface Card3DProps {
   ) => void;
 }
 
+interface CardActionModalProps {
+  isOpen: boolean;
+  card: CardActions | null;
+  position: { x: number; y: number } | null;
+  onClose: () => void;
+  onAction: (action: "build" | "discard" | "stage", card: CardActions) => void;
+}
+
 export type {
   CardActions,
   BuildInfo,
@@ -57,4 +65,5 @@ export type {
   RandomOffset,
   GlobalMousePosition,
   Card3DProps,
+  CardActionModalProps,
 };
