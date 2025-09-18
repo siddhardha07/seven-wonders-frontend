@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-function App() {
+function Login() {
   const [name, setName] = useState("");
   const navigate = useNavigate();
   const handleLogin = async () => {
@@ -38,4 +38,4 @@ function App() {
   );
 }
 
-export default App;
+export default Login;

@@ -20,13 +20,12 @@ export default function OtherPlayers({
       {otherPlayers.map((player, index) => (
         <div
           className="player"
-          id={`${layouts[index + 1]}`}
-          key={index}
-          onClick={() => console.log(`Clicked on ${player.name}`)}
+          id={layouts[otherPlayers.length]?.[index] || "top-center"}
+          key={player.name}
         >
           <NameInCircle name={player.name} />
           <PointsRing warTokens={player.warTokens} coins={player.coins} />
-          <CardsInRing cards={Object.values(player?.buildings).flat(10)} />
+          <CardsInRing cards={Object.values(player?.buildings).flat()} />
         </div>
       ))}
     </section>

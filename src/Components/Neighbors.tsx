@@ -14,7 +14,7 @@ export default function Neighbors({
     <div className="quarter-circle" id={`bottom-${side}`}>
       <PointsRing warTokens={neighbor.warTokens} coins={neighbor.coins} />
       <NameInCircle name={neighbor.name} />
-      <CardsInRing cards={Object.values(neighbor.buildings).flat(10) } />
+      <CardsInRing cards={Object.values(neighbor.buildings).flat()} />
     </div>
   );
 }

@@ -1,11 +1,18 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function Wonder({wonder: wonder}: {wonder?: string}) {
+const WONDER_DISPLAY_DURATION = 2000;
+
+export default function Wonder({ wonder }: { wonder?: string }) {
   const navigate = useNavigate();
 
-  setTimeout(() => {
-    navigate("/game");
-  }, 2000);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      navigate("/game");
+    }, WONDER_DISPLAY_DURATION);
+
+    return () => clearTimeout(timer);
+  }, [navigate]);
 
   return (
     <div>
